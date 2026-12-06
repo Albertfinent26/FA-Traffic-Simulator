@@ -1,0 +1,20 @@
+.intersection { width: 100%; height: auto; display: block; background: #edf2ef; }
+.intersection .road { fill: #465360; }
+.intersection .sidewalk { fill: #d8e2df; stroke: #bdcbc7; stroke-width: 2; }
+.intersection .lane { fill: none; stroke: #dce3e4; stroke-width: 2; stroke-dasharray: 10 12; }
+.intersection .stop { stroke: #fff; stroke-width: 5; }
+.intersection .crosswalk { fill: url(#crosswalk-stripes); }
+.intersection .direction { fill: #334f5b; font: 600 14px system-ui, sans-serif; }
+.intersection .signal-box { fill: #192733; stroke: #627786; stroke-width: 2; }
+.intersection .pole { stroke: #627786; stroke-width: 7; }
+.intersection [data-bulb] { fill: #354552; stroke: #61707d; stroke-width: 1; }
+[data-output="red"] [data-bulb="red"] { fill: #ff6464; stroke: #ffb9b9; }
+[data-output="yellow"] [data-bulb="yellow"], [data-output="flashingYellow"] [data-bulb="yellow"] { fill: #ffcc52; stroke: #ffe7a8; }
+[data-output="green"] [data-bulb="green"] { fill: #48dcb0; stroke: #adf6df; }
+[data-output="flashingYellow"] [data-bulb="yellow"] { animation: warning-blink 1s steps(1, end) infinite; }
+@keyframes warning-blink { 0%, 100% { fill: #ffcc52; stroke: #ffe7a8; } 50% { fill: #354552; stroke: #61707d; } }
+.axis-outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid #e2eaee; font-size: .85rem; }
+.axis-outputs span { display: block; color: #53697b; font-size: .75rem; margin-bottom: .3rem; }
+.motion-note { margin: 0; padding: 0 1.25rem 1rem; color: #68521d; font-size: .78rem; }
+.reduced-only { display: none; }
+@media (prefers-reduced-motion: reduce) { [data-output="flashingYellow"] [data-bulb="yellow"] { animation: none; } .reduced-only { display: inline; } }

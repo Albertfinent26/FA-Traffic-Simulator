@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FA Traffic Simulator · Dashboard DFA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css?v=phase6-1">
+  <link rel="stylesheet" href="./css/traffic.css?v=phase6-1">
+  <link rel="stylesheet" href="./css/responsive.css?v=phase6-1">
+</head>
+<body>
+  <a class="skip" href="#simulation-app">Đến mô phỏng</a>
+  <header class="site-header">
+    <div><p class="eyebrow">CT121 · Tin học lý thuyết</p><h1>FA Traffic Simulator</h1></div>
+    <a href="./tests/">Mở Test Runner ↗</a>
+  </header>
+  <div id="dashboard">
+  <main id="simulation-app" tabindex="-1">
+    <nav class="section-nav" aria-label="Bảy mục chính">
+      <a data-primary-nav data-nav href="#overview" aria-current="location">Tổng quan</a><a data-primary-nav data-nav href="#simulation">Mô phỏng đèn giao thông</a>
+      <a data-primary-nav data-validator-link href="#validator-app">Kiểm tra chuỗi DFA</a><a data-primary-nav data-section-link href="#theory">Cơ sở lý thuyết</a>
+      <a data-primary-nav data-section-link href="#applications">Ứng dụng thực tiễn</a><a data-primary-nav data-section-link href="#testing-dashboard">Kiểm thử hệ thống</a><a data-primary-nav data-section-link href="#about">Giới thiệu đề tài</a>
+    </nav>
+    <nav class="section-nav quick-nav" aria-label="Truy cập nhanh mô phỏng"><a data-nav href="#visualization">Đồ thị DFA</a><a data-nav href="#transition-table">Bảng chuyển</a><a data-nav href="#transition-log">Nhật ký</a></nav>
+    <section id="overview" class="overview" tabindex="-1" aria-labelledby="overview-heading">
+      <div class="overview-copy"><p class="eyebrow">FINITE AUTOMATA · SCIENTIFIC VISUALIZATION</p>
+        <h2 id="overview-heading">Từ mô hình hình thức<br>đến tín hiệu giao thông.</h2>
+        <p>Tìm hiểu ứng dụng của FA trong thực tiễn và xây dựng demo mô phỏng hệ thống đèn giao thông.</p>
+        <a class="start-link" data-start-link href="#simulation">Bắt đầu mô phỏng ↓</a>
+      </div>
+      <div class="overview-model"><p class="model-formula">M = (Q, Σ, δ, q₀, F)</p><p>q₀ = q0 · F = {q0} · Σ = {t, n, e, r}</p>
+        <ol class="model-flow" aria-label="Luồng xử lý"><li>Input t / n / e / r</li><li>Controller → δ → State</li><li>Đèn · Đồ thị · Bảng · Nhật ký</li></ol>
+      </div>
+      <div class="model-stats">
+        <div><strong data-model-stat="states"></strong><span>States · Q</span></div><div><strong data-model-stat="symbols"></strong><span>Symbols · Σ</span></div>
+        <div><strong data-model-stat="transitions"></strong><span>Transitions · δ</span></div><div><strong data-model-stat="accepting"></strong><span>Accepting · F</span></div>
+      </div>
+    </section>
+    <div class="intro"><p>Quan sát đèn và DFA trong cùng một phiên. Chọn node để tra cứu, dùng điều khiển để phát tín hiệu.</p><span class="badge">Dashboard · 1×</span></div>
+    <div class="workspace">
+      <div id="simulation" class="simulation-column" tabindex="-1">
+        <section class="panel" data-view="traffic" aria-labelledby="intersection-heading">
+          <div class="panel-heading"><h2 id="intersection-heading">Ngã tư giao thông</h2><span class="badge" data-value="mode"></span></div>
+          <svg class="intersection" viewBox="0 0 640 540" role="img" aria-labelledby="intersection-title intersection-desc">
+            <title id="intersection-title">Ngã tư với bốn trụ đèn Bắc, Nam, Đông, Tây</title>
+            <desc id="intersection-desc">Hai trụ Bắc–Nam cùng tín hiệu; hai trụ Đông–Tây cùng tín hiệu. Nhãn tín hiệu hiện hành được hiển thị ngay dưới hình.</desc>
+            <defs>
+              <pattern id="crosswalk-stripes" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#eaf1ef"/></pattern>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#eaf1ef"/></marker>
+            </defs>
+            <rect class="sidewalk" x="12" y="12" width="223" height="173" rx="18"/>
+            <rect class="sidewalk" x="405" y="12" width="223" height="173" rx="18"/>
+            <rect class="sidewalk" x="12" y="355" width="223" height="173" rx="18"/>
+            <rect class="sidewalk" x="405" y="355" width="223" height="173" rx="18"/>
+            <path class="road" d="M250 0H390V200H640V340H390V540H250V340H0V200H250Z"/>
+            <path class="lane" d="M320 0V146M320 394V540M0 270H196M444 270H640"/>
+            <g aria-label="Vạch người đi bộ">
+              <rect class="crosswalk" x="255" y="160" width="130" height="26"/>
+              <rect class="crosswalk" x="255" y="354" width="130" height="26"/>
+              <rect class="crosswalk" x="205" y="205" width="130" height="26" transform="rotate(90 205 205)"/>
+              <rect class="crosswalk" x="461" y="205" width="130" height="26" transform="rotate(90 461 205)"/>
+            </g>
+            <g class="stop" aria-label="Vạch dừng"><path d="M255 146H314M326 394H385M146 276V335M494 205V264"/></g>
+            <g stroke="#eaf1ef" stroke-width="4" fill="none" marker-end="url(#arrow-head)" aria-label="Mũi tên chỉ hướng">
+              <path d="M283 66V115"/><path d="M357 474V425"/><path d="M63 305H112"/><path d="M577 235H528"/>
+            </g>
+            <g class="direction"><text x="320" y="27" text-anchor="middle" fill="#fff">BẮC · N</text><text x="320" y="524" text-anchor="middle" fill="#fff">NAM · S</text><text x="23" y="255" fill="#fff">TÂY · W</text><text x="552" y="295" fill="#fff">ĐÔNG · E</text></g>
+            <g data-signal-axis="northSouth" data-direction="Bắc" transform="translate(187 65)" role="img" aria-label="Trụ Bắc">
+              <path class="pole" d="M20 100V120"/><rect class="signal-box" width="40" height="100" rx="10"/>
+              <circle data-bulb="red" cx="20" cy="19" r="11"/><circle data-bulb="yellow" cx="20" cy="50" r="11"/><circle data-bulb="green" cx="20" cy="81" r="11"/>
+            </g>
+            <g data-signal-axis="northSouth" data-direction="Nam" transform="translate(413 390)" role="img" aria-label="Trụ Nam">
+              <path class="pole" d="M20 100V120"/><rect class="signal-box" width="40" height="100" rx="10"/>
+              <circle data-bulb="red" cx="20" cy="19" r="11"/><circle data-bulb="yellow" cx="20" cy="50" r="11"/><circle data-bulb="green" cx="20" cy="81" r="11"/>
+            </g>
+            <g data-signal-axis="eastWest" data-direction="Đông" transform="translate(484 65)" role="img" aria-label="Trụ Đông">
+              <path class="pole" d="M20 100V120"/><rect class="signal-box" width="40" height="100" rx="10"/>
+              <circle data-bulb="red" cx="20" cy="19" r="11"/><circle data-bulb="yellow" cx="20" cy="50" r="11"/><circle data-bulb="green" cx="20" cy="81" r="11"/>
+            </g>
+            <g data-signal-axis="eastWest" data-direction="Tây" transform="translate(116 390)" role="img" aria-label="Trụ Tây">
+              <path class="pole" d="M20 100V120"/><rect class="signal-box" width="40" height="100" rx="10"/>
+              <circle data-bulb="red" cx="20" cy="19" r="11"/><circle data-bulb="yellow" cx="20" cy="50" r="11"/><circle data-bulb="green" cx="20" cy="81" r="11"/>
+            </g>
+          </svg>
+          <div class="axis-outputs"><div><span>BẮC–NAM · NORTH–SOUTH</span><strong data-output-label="northSouth"></strong></div><div><span>ĐÔNG–TÂY · EAST–WEST</span><strong data-output-label="eastWest"></strong></div></div>
+          <p class="motion-note" data-reduced-motion-note hidden>Vàng nhấp nháy là tín hiệu cảnh báo, không phải cho phép lưu thông. <span class="reduced-only">Chế độ giảm chuyển động: đèn vàng hiển thị ổn định.</span></p>
+        </section>
+        <div class="stats">
+          <section class="panel stat" aria-label="Tổng phép chuyển"><span>Total Transitions</span><strong data-value="transitions"></strong><span>Mọi tín hiệu hợp lệ, kể cả self-loop</span></section>
+          <section class="panel stat" aria-label="Chu kỳ tự động hoàn chỉnh"><span>Completed Automatic Cycles</span><strong data-value="cycles"></strong><span>Bốn bước automatic liên tiếp từ q0</span></section>
+        </div>
+      <div class="side">
+        <section class="panel" data-view="info" aria-labelledby="state-heading">
+          <div class="panel-heading"><h2 id="state-heading">Trạng thái & điều khiển</h2></div>
+          <div class="panel-content">
+            <div class="state-strip"><div><small>Current State</small><strong data-value="currentState"></strong></div><div><small>Remaining Time</small><strong data-value="remaining"></strong><span class="unit"> giây</span></div></div>
+            <dl><dt>Previous State</dt><dd data-value="previousState"></dd><dt>Last Input</dt><dd data-value="lastInput"></dd><dt>Timer Status</dt><dd data-value="runStatus"></dd><dt>Acceptance</dt><dd data-value="acceptance"></dd><dt>Model Safety</dt><dd data-value="safety"></dd></dl>
+            <div class="controls" aria-label="Điều khiển mô phỏng">
+              <button class="primary" type="button" data-command="start">Start</button><button type="button" data-command="pause">Pause</button><button type="button" data-command="resume">Resume</button>
+              <button type="button" data-command="next">Next (t)</button><button type="button" data-command="night">Night (n)</button><button class="emergency" type="button" data-command="emergency">Emergency (e)</button>
+              <button type="button" data-command="reset">Reset (r)</button>
+            </div>
+            <p class="hint" data-timer-note></p>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="configuration-heading">
+          <div class="panel-heading"><h2 id="configuration-heading">Thời lượng pha</h2><span class="badge">1–300 giây</span></div>
+          <form class="panel-content" data-configuration novalidate>
+            <div class="fields">
+              <div><label for="duration-q0">q0 · Bắc–Nam xanh</label><input id="duration-q0" name="q0" type="number" min="1" max="300" step="1" required aria-describedby="error-q0"><p id="error-q0" data-error="q0" class="field-error"></p></div>
+              <div><label for="duration-q1">q1 · Bắc–Nam vàng</label><input id="duration-q1" name="q1" type="number" min="1" max="300" step="1" required aria-describedby="error-q1"><p id="error-q1" data-error="q1" class="field-error"></p></div>
+              <div><label for="duration-q2">q2 · Đông–Tây xanh</label><input id="duration-q2" name="q2" type="number" min="1" max="300" step="1" required aria-describedby="error-q2"><p id="error-q2" data-error="q2" class="field-error"></p></div>
+              <div><label for="duration-q3">q3 · Đông–Tây vàng</label><input id="duration-q3" name="q3" type="number" min="1" max="300" step="1" required aria-describedby="error-q3"><p id="error-q3" data-error="q3" class="field-error"></p></div>
+            </div>
+            <div class="form-actions"><button class="primary" type="submit">Apply</button><button type="button" data-defaults>Defaults</button></div>
+            <p class="hint">Áp dụng cả bộ, giữ trạng thái DFA. Pha thường nạp đủ thời lượng và Pause. Cấu hình hợp lệ được lưu trên thiết bị; reload bắt đầu q0 idle, không khôi phục phiên chạy.</p>
+            <p data-storage-status class="hint" role="status"></p>
+          </form>
+        </section>
+      </div>
+      </div>
+      <div class="visualization-column">
+        <section id="visualization" class="panel" data-view="graph" tabindex="-1" aria-labelledby="graph-heading">
+          <div class="panel-heading"><h2 id="graph-heading">Đồ thị DFA</h2><span class="badge">δ : Q × Σ → Q</span></div>
+          <div class="graph-toolbar"><div class="view-switch" aria-label="Chế độ đồ thị">
+            <button type="button" data-graph-mode="complete" aria-pressed="true">Complete View</button>
+            <button type="button" data-graph-mode="simplified" aria-pressed="false">Simplified View</button>
+          </div><p data-graph-description></p></div>
+          <div class="graph-scroll" tabindex="0" role="region" aria-label="Đồ thị có thể cuộn ngang"><div data-graph-canvas></div></div>
+          <div class="graph-legend"><strong data-active-summary></strong><span data-selection-summary></span><span>◎ thuộc F · nét đứt: Selected · cạnh đậm: Last Transition</span></div>
+          <div class="transition-callout"><strong data-last-expression></strong>
+            <p data-hidden-transition hidden>Cạnh vừa dùng không được hiển thị trong view hiện tại. <button type="button" data-graph-mode="complete">Mở Complete View</button></p>
+          </div>
+          <div class="selected-info" data-selected-info>
+            <h3>Thông tin Selected State · <span data-selected="state"></span></h3><p data-selected="meaning"></p>
+            <dl><dt>Bắc–Nam</dt><dd data-selected="northSouth"></dd><dt>Đông–Tây</dt><dd data-selected="eastWest"></dd><dt>Thuộc F?</dt><dd data-selected="accepting"></dd></dl>
+            <ul class="outgoing-list" data-outgoing></ul>
+          </div>
+        </section>
+        <section id="transition-table" class="panel" data-view="table" tabindex="-1" aria-labelledby="table-heading">
+          <div class="panel-heading"><h2 id="table-heading">Bảng hàm chuyển</h2><span class="badge">Nguồn × tín hiệu → đích</span></div>
+          <div class="table-wrap" data-table-host tabindex="0" role="region" aria-label="Bảng hàm chuyển có thể cuộn"></div>
+          <p class="cell-description" data-cell-description>Focus hoặc rê chuột vào một ô để xem biểu thức δ.</p>
+        </section>
+      </div>
+    </div>
+    <section class="sync-status" aria-label="Kiểm tra đồng bộ giao diện"><strong>Đồng bộ DOM: <span data-dom-consistency>Not Checked</span></strong>
+      <p>Đối chiếu đèn, trạng thái, graph, bảng và nhật ký sau mỗi lần cập nhật. Kết quả chỉ áp dụng nội dung DOM của revision được ghi.</p><p data-consistency-details></p>
+    </section>
+    <p class="command-message" data-message role="status">Sẵn sàng. Bấm Start để chạy tự động hoặc Next để chuyển từng bước.</p>
+    <section id="transition-log" class="panel" data-view="log" tabindex="-1" aria-labelledby="log-heading">
+      <div class="panel-heading"><h2 id="log-heading">Nhật ký chuyển trạng thái</h2><span class="badge" data-log-count></span></div>
+      <div class="panel-content"><div class="log-tools">
+        <label>Input<select data-log-filter-input><option value="">Tất cả input</option><option>t</option><option>n</option><option>e</option><option>r</option></select></label>
+        <label>Trạng thái đích<select data-log-filter-target><option value="">Tất cả trạng thái</option><option>q0</option><option>q1</option><option>q2</option><option>q3</option><option>q4</option><option>q5</option></select></label>
+        <button type="button" data-log-copy>Sao chép bản ghi đang xem</button><button type="button" data-log-clear>Xóa nhật ký</button>
+      </div><p data-log-notice role="status"></p><div hidden><label for="log-fallback">Sao chép thủ công · Cmd+C hoặc Ctrl+C</label><textarea id="log-fallback" data-log-fallback readonly rows="5"></textarea></div></div>
+      <div class="table-wrap" role="region" aria-label="Bảng nhật ký cuộn" tabindex="0"><table>
+        <caption>Sự kiện mới nhất ở trên · tối đa 500 bản ghi trong RAM. DOM Check ghi kết quả đối chiếu các view tại revision chuyển; Controller Check giữ dữ liệu gốc, không kiểm DOM.</caption>
+        <thead><tr><th scope="col">ID</th><th scope="col">Timestamp ISO</th><th scope="col">Source</th><th scope="col">From</th><th scope="col">Input</th><th scope="col">To</th><th scope="col">δ</th><th scope="col">Revision</th><th scope="col">DOM Check</th><th scope="col">Controller Check</th></tr></thead><tbody data-log-body></tbody>
+      </table></div>
+      <p class="empty" data-log-empty>Chưa có phép chuyển. Start, Pause và Resume không tạo bản ghi δ.</p>
+    </section>
+    <p class="academic-note">Đây là mô hình mô phỏng học thuật ứng dụng DFA, không phải hệ thống điều khiển giao thông thực tế. Kết quả kiểm tra safety chỉ phản ánh các bất biến màu đèn trong mô hình, không chứng nhận an toàn giao thông. Accepted, chu kỳ hoàn chỉnh và safety là ba khái niệm riêng.</p>
+    <noscript>Cần bật JavaScript để chạy mô phỏng.</noscript>
+  </main>
+
+  <section id="validator-app" class="validator-shell" tabindex="-1" aria-labelledby="validator-heading">
+    <div class="panel-heading"><div><p class="eyebrow">STRING VALIDATION · PHIÊN ĐỘC LẬP</p><h2 id="validator-heading">Kiểm tra chuỗi DFA</h2></div><span class="badge">Σ = {t, n, e, r}</span></div>
+    <p>Luôn bắt đầu từ q0. Validate xem toàn bộ kết quả; Step xử lý một ký hiệu; Auto chạy mỗi 500 ms, Pause giữ vị trí. Reset giữ chuỗi và trở về đầu. Tab ẩn sẽ Pause; trở lại bấm Auto để tiếp tục.</p>
+    <div class="validator-workspace">
+      <div class="validation-column">
+        <form class="panel panel-content" data-validation-form novalidate>
+          <label for="validation-input">Chuỗi tín hiệu · Input string</label>
+          <textarea id="validation-input" data-validation-input rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="validation-help validation-errors"></textarea>
+          <p id="validation-help" class="hint">Để trống là ε. Phân biệt hoa/thường; giữ nguyên khoảng trắng và xuống dòng. Ký tự ε gõ trực tiếp không hợp lệ. Tối đa 10.000 ký hiệu Unicode.</p>
+          <div class="validation-actions"><button type="submit" class="primary">Validate</button><button type="button" data-validation-command="step">Step</button><button type="button" data-validation-command="auto">Auto</button><button type="button" data-validation-command="pause">Pause</button><button type="button" data-validation-command="reset">Reset Validator</button><button type="button" data-validation-clear>Clear Input</button></div>
+          <div class="validation-examples" aria-label="Chuỗi ví dụ">Mẫu:
+<button type="button" data-validation-example="">ε (rỗng)</button><button type="button" data-validation-example="tttt">tttt</button><button type="button" data-validation-example="tner">tner</button><button type="button" data-validation-example="ttn">ttn</button><button type="button" data-validation-example="nr">nr</button><button type="button" data-validation-example="er">er</button><button type="button" data-validation-example="tttttttt">tttttttt</button></div>
+          <div id="validation-errors" class="field-error"><p data-validation-error-summary></p><ol data-validation-errors></ol><div class="pagination" aria-label="Phân trang errors"><button type="button" data-page="errors:first">Trang đầu</button><button type="button" data-page="errors:previous">Trang trước</button><span data-page-label="errors"></span><button type="button" data-page="errors:next">Trang sau</button></div></div>
+        </form>
+        <section class="panel panel-content" data-validation-info aria-labelledby="validation-result-heading">
+          <h3 id="validation-result-heading">Kết quả nhận dạng</h3>
+          <p class="validation-result" data-validation-value="result"></p><p data-validation-explanation></p>
+          <dl><dt>Input Validity</dt><dd data-validation-value="validity"></dd><dt>Độ dài (code point)</dt><dd data-validation-value="length"></dd><dt>Initial State</dt><dd data-validation-value="initial"></dd><dt>Current State</dt><dd data-validation-value="current"></dd><dt>Final State</dt><dd data-validation-value="final"></dd><dt>Acceptance</dt><dd data-validation-value="acceptance"></dd><dt>Vị trí đã xử lý</dt><dd data-validation-value="cursor"></dd><dt>Ký hiệu vừa xử lý</dt><dd data-validation-value="symbol"></dd><dt>Tổng phép chuyển đã thực hiện</dt><dd data-validation-value="transitions"></dd><dt>Model Safety · các state đã đi qua</dt><dd data-validation-value="safety"></dd><dt>Phiên / Revision</dt><dd data-validation-value="revision"></dd></dl>
+          <p class="hint">Accepted ⇔ δ*(q0,w) ∈ F = {q0}. Rejected là chuỗi hợp lệ kết thúc ngoài F. Acceptance, Input Validity, Model Safety và Completed Automatic Cycles là các khái niệm khác nhau; validator không đếm chu kỳ vận hành.</p>
+          <p class="hint">L(M) = (tttt)* ∪ Σ*r(tttt)*. Bất biến màu đèn không bảo đảm an toàn giao thông thực tế.</p>
+        </section>
+        <section class="panel panel-content" aria-labelledby="validation-path-heading"><h3 id="validation-path-heading">State Path</h3><p data-validation-path class="validation-path"></p><div class="pagination" aria-label="Phân trang path"><button type="button" data-page="path:first">Trang đầu</button><button type="button" data-page="path:previous">Trang trước</button><span data-page-label="path"></span><button type="button" data-page="path:next">Trang sau</button></div></section>
+        <section class="panel" aria-labelledby="validation-trace-heading"><div class="panel-heading"><h3 id="validation-trace-heading">Execution Trace</h3><span data-validation-trace-count></span></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Execution Trace có thể cuộn"><table><caption>Tối đa 100 dòng/trang; ▶ là bước vừa thực hiện. Đổi trang chỉ xem dữ liệu, không di chuyển DFA.</caption><thead><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">Input</th><th scope="col">To</th><th scope="col">δ</th><th scope="col">Bắc–Nam</th><th scope="col">Đông–Tây</th><th scope="col">Model Safety</th></tr></thead><tbody data-validation-trace></tbody></table></div><div class="pagination" aria-label="Phân trang trace"><button type="button" data-page="trace:first">Trang đầu</button><button type="button" data-page="trace:previous">Trang trước</button><span data-page-label="trace"></span><button type="button" data-page="trace:next">Trang sau</button></div></section>
+      </div><div class="visualization-column">        <section id="validation-graph" class="panel" data-view="graph" tabindex="-1" aria-labelledby="validation-graph-heading">
+          <div class="panel-heading"><h2 id="validation-graph-heading">Đồ thị phiên nhận dạng</h2><span class="badge">δ : Q × Σ → Q</span></div>
+          <div class="graph-toolbar"><div class="view-switch" aria-label="Chế độ đồ thị">
+            <button type="button" data-graph-mode="complete" aria-pressed="true">Complete View</button>
+            <button type="button" data-graph-mode="simplified" aria-pressed="false">Simplified View</button>
+          </div><p data-graph-description></p></div>
+          <div class="graph-scroll" tabindex="0" role="region" aria-label="Đồ thị có thể cuộn ngang"><div data-graph-canvas></div></div>
+          <div class="graph-legend"><strong data-active-summary></strong><span data-selection-summary></span><span>◎ thuộc F · nét đứt: Selected · cạnh đậm: Last Transition</span></div>
+          <div class="transition-callout"><strong data-last-expression></strong>
+            <p data-hidden-transition hidden>Cạnh vừa dùng không được hiển thị trong view hiện tại. <button type="button" data-graph-mode="complete">Mở Complete View</button></p>
+          </div>
+          <div class="selected-info" data-selected-info>
+            <h3>Thông tin Selected State · <span data-selected="state"></span></h3><p data-selected="meaning"></p>
+            <dl><dt>Bắc–Nam</dt><dd data-selected="northSouth"></dd><dt>Đông–Tây</dt><dd data-selected="eastWest"></dd><dt>Thuộc F?</dt><dd data-selected="accepting"></dd></dl>
+            <ul class="outgoing-list" data-outgoing></ul>
+          </div>
+        </section>
+        <section id="validation-table" class="panel" data-view="table" tabindex="-1" aria-labelledby="validation-table-heading">
+          <div class="panel-heading"><h2 id="validation-table-heading">Bảng hàm chuyển</h2><span class="badge">Nguồn × tín hiệu → đích</span></div>
+          <div class="table-wrap" data-table-host tabindex="0" role="region" aria-label="Bảng hàm chuyển có thể cuộn"></div>
+          <p class="cell-description" data-cell-description>Focus hoặc rê chuột vào một ô để xem biểu thức δ.</p>
+        </section>
+</div>
+    </div>
+    <section class="panel" aria-labelledby="history-heading"><div class="panel-heading"><h3 id="history-heading">Lịch sử nhận dạng</h3><span data-history-count></span><button type="button" data-history-clear>Xóa lịch sử</button></div>
+      <p class="panel-content">Tối đa 50 kết quả hoàn tất. Chuỗi ≤1.000 ký hiệu được lưu trên thiết bị; chuỗi dài hơn chỉ giữ trong RAM. Nạp input không tự chạy nhận dạng.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Lịch sử nhận dạng có thể cuộn"><table class="history-table"><caption>Kết quả mới nhất ở trên; không lưu toàn bộ trace</caption><thead><tr><th>Thời điểm</th><th>Input</th><th>Độ dài</th><th>Kết quả</th><th>Final State</th><th>Thao tác</th></tr></thead><tbody data-history-body></tbody></table></div><p class="panel-content" data-history-status role="status"></p>
+    </section>
+    <p data-validation-announcement role="status" aria-live="polite"></p>
+    <p class="sync-status">Đồng bộ phiên nhận dạng: <strong data-validation-consistency>Not Checked</strong></p>
+  </section>
+  <section id="theory" class="content-shell" tabindex="-1" aria-labelledby="theory-heading">
+    <p class="eyebrow">TỪ ĐỊNH NGHĨA ĐẾN MÔ HÌNH</p><h2 id="theory-heading">Cơ sở lý thuyết</h2>
+    <div class="reading-grid">
+    <article data-theory="fa"><h3>1. Finite Automata · bộ nhớ hữu hạn</h3><p>Automata hữu hạn mô tả cách một hệ thống đổi trạng thái khi đọc chuỗi ký hiệu. Q là tập hữu hạn trạng thái, Σ là bảng chữ cái hữu hạn, δ là hàm chuyển, q₀ là trạng thái bắt đầu và F ⊆ Q là tập trạng thái chấp nhận. Một chuỗi w ∈ Σ* là dãy hữu hạn ký hiệu; ε là chuỗi rỗng, |ε| = 0. Ngôn ngữ là một tập chuỗi, L ⊆ Σ*.</p><p>Ví dụ: máy chỉ nhớ chẵn/lẻ số chữ t đã đọc cần hai trạng thái; không cần lưu toàn bộ chuỗi. Nguồn: bài giảng, phần DFA; báo cáo nhóm §4.1.</p></article>
+    <article data-theory="dfa"><h3>2. DFA · đơn định</h3><p>M = (Q, Σ, δ, q₀, F), với δ : Q × Σ → Q. Mỗi cặp trạng thái/ký hiệu có đúng một đích. Hàm mở rộng δ* : Q × Σ* → Q được định nghĩa bằng δ*(q, ε) = q và δ*(q, wa) = δ(δ*(q, w), a).</p><p>Chấp nhận w khi và chỉ khi δ*(q₀, w) ∈ F. L(M) = {w ∈ Σ* | δ*(q₀,w) ∈ F}. Ví dụ trong dự án: tttt dẫn q0→q1→q2→q3→q0 nên Accepted; t dẫn q1 nên Rejected. Nguồn: bài giảng phần DFA; báo cáo nhóm §4.1.1, §4.3.</p></article>
+    <article data-theory="nfa"><h3>3. NFA · không đơn định</h3><p>δ : Q × Σ → 2<sup>Q</sup> trả về một tập trạng thái, có thể rỗng. Không đơn định diễn tả các nhánh khả dĩ, không có nghĩa chọn ngẫu nhiên. δ*(q, ε) = {q}; δ*(q, wa) = ⋃<sub>p∈δ*(q,w)</sub> δ(p,a). Chấp nhận khi δ*(q₀,w) ∩ F ≠ ∅: có ít nhất một nhánh đọc hết chuỗi và kết thúc trong F.</p><p>Ví dụ trên {a,b}: δ(s,a)={s,f}, δ(s,b)={s}, các chuyển từ f rỗng, F={f}. Máy nhận các chuỗi kết thúc bằng a. Phép xây dựng tập con dùng các tập trạng thái NFA làm trạng thái DFA, nhiều nhất 2<sup>|Q|</sup> trạng thái. Nguồn: bài giảng phần NFA và trang PDF 14.</p></article>
+    <article data-theory="epsilon"><h3>4. ε-NFA và ε-closure</h3><p>δ : Q × (Σ ∪ {ε}) → 2<sup>Q</sup>. Cạnh ε không tiêu thụ ký hiệu. E(S), hay ε-closure(S), chứa mọi trạng thái đi được từ S bằng không hoặc nhiều cạnh ε; vì vậy S ⊆ E(S).</p><p>Hàm mở rộng: δ*(q, ε) = E({q}); δ*(q, wa) = E(⋃<sub>p∈δ*(q,w)</sub> δ(p,a)). Khởi tạo S₀ = E({q₀}); với ký hiệu a, S' = E(⋃<sub>q∈S</sub> δ(q,a)). Sau khi đọc hết w, chấp nhận nếu S ∩ F ≠ ∅. Riêng ε được chấp nhận khi E({q₀}) ∩ F ≠ ∅, không bắt buộc q₀ ∈ F.</p><p class="formula" role="img" aria-label="Ví dụ epsilon: s qua epsilon đến f; f có vòng lặp a">s ──ε──→ ◎f ↺a</p><p>Ví dụ này nhận a*, gồm cả ε. Dùng closure và tập con để chuyển ε-NFA sang DFA tương đương. Trong DFA dự án, ε <strong>không thuộc Σ</strong>; chỉ ô nhập rỗng biểu diễn ε. Nguồn: bài giảng trang PDF 16–20.</p></article>
+    </div>
+    <article data-theory="comparison"><h3>5. So sánh các mô hình</h3><div class="table-wrap" tabindex="0" role="region" aria-label="So sánh các mô hình automata"><table><caption>Cả ba mô hình nhận đúng lớp ngôn ngữ chính quy</caption><thead><tr><th>Tiêu chí</th><th>DFA</th><th>NFA</th><th>ε-NFA</th></tr></thead><tbody><tr><th>Tập trạng thái</th><td>Q hữu hạn</td><td>Q hữu hạn</td><td>Q hữu hạn</td></tr><tr><th>Hàm chuyển</th><td>Q×Σ→Q</td><td>Q×Σ→2^Q</td><td>Q×(Σ∪{ε})→2^Q</td></tr><tr><th>Số đích mỗi cặp</th><td>Đúng một</td><td>0 đến |Q|</td><td>0 đến |Q|</td></tr><tr><th>Cạnh rỗng</th><td>Không</td><td>Không</td><td>Có</td></tr><tr><th>Nhận dạng</th><td>Một trạng thái cuối thuộc F</td><td>Tập cuối giao F khác rỗng</td><td>Closure; tập cuối giao F khác rỗng</td></tr><tr><th>Khả năng biểu diễn</th><td>Ngôn ngữ chính quy</td><td>Ngôn ngữ chính quy</td><td>Ngôn ngữ chính quy</td></tr></tbody></table></div><p>Nguồn: bài giảng phần DFA/NFA/ε-NFA, trang PDF 14–22.</p></article>
+    <article data-theory="traffic"><h3>6. DFA giao thông của dự án</h3><p>Q={q0,q1,q2,q3,q4,q5}; Σ={t,n,e,r}; q₀=q0; F={q0}. Bảng và đồ thị được tạo trực tiếp từ model: <a data-section-link href="#transition-table">xem đủ 24 ô chuyển</a> và <a data-section-link href="#visualization">đồ thị với Complete/Simplified View</a>. Simplified là phần lọc cạnh, không đại diện đầy đủ δ.</p><p>L(M) = (tttt)* ∪ Σ*r(tttt)*: nếu không có r, chỉ các nhóm bốn t từ q0 được nhận; nếu có r, phần sau r cuối cùng phải gồm số t chia hết cho bốn và không chứa n/e. Ví dụ ε, r, ner, nertttt Accepted; n, e, trt Rejected. Không dùng biểu thức này thay cho bảng chuyển khi chạy chương trình.</p><p>n đưa đến Night q4; e đến Emergency q5; r về q0. q4 nhận e vẫn đến q5 và q5 nhận n đến q4. Không gộp q4/q5 vì đầu ra khác nhau. t có thể do thao tác hoặc timer; nguồn phát là metadata, không phải ký hiệu mới. Nguồn: báo cáo nhóm §4.3.1–4.3.4, đối chiếu model đã thẩm định.</p></article>
+    <article data-theory="fsm"><h3>7. DFA, FSM, Moore và Mealy</h3><p>DFA nhận dạng chuỗi bằng tập F. FSM là khung mô tả điều khiển theo trạng thái; mô hình có đầu ra dùng thêm bảng chữ cái đầu ra Γ và hàm λ. Moore: λ : Q → Γ; Mealy: λ : Q × Σ → Γ. Ví dụ Moore bật đèn theo state “on”; Mealy phát thông báo khi state “waiting” nhận “confirm”.</p><p>Trong dự án, λ(q) là cặp màu đèn, tách khỏi bộ năm DFA: q0 xanh/đỏ, q1 vàng/đỏ, q2 đỏ/xanh, q3 đỏ/vàng, q4 vàng nhấp nháy/vàng nhấp nháy, q5 đỏ/đỏ. Đây là đặc trưng Moore; không phải suy màu đèn từ F. Timer bên ngoài phát t; DFA thuần không tự quản lý thời gian liên tục. <a href="https://web.stanford.edu/class/ee121/handouts/lect08.pdf">Stanford EE121, Lecture 8, slide 4–7 (trang PDF 2–4)</a>.</p></article>
+    <details class="source-notes"><summary>Nguồn và những điểm cần đọc thận trọng · DOC-01–DOC-13</summary>
+      <p>Nguồn nội bộ đã đối chiếu: <cite>THLT_3_082023 01.01.02.pdf</cite> (60 trang; số trang PDF tính từ 1), <cite>Báo Cáo THLT.docx</cite> §4.1–4.3; <cite>BaoCaoTHLT (1).pdf</cite> §5.4 được dùng để nhận diện khác biệt. Không công khai tài liệu gốc hoặc dữ liệu trang bìa từ giao diện này.</p>
+      <ul><li>DOC-01–04: Acceptance khác chu kỳ và Safety. q5 là Emergency, không phải pha ưu tiên người đi bộ. Bất biến màu đèn và khả năng về q0 qua r không chứng minh an toàn giao thông, liveness hay độ tin cậy thiết bị.</li><li>DOC-05–07: q4/q5 còn có chuyển n/e; hình rút gọn không thay đủ 24 tuple; t có cả nguồn manual và automatic.</li><li>DOC-08–09: các tuyên bố đã hoàn thành trong báo cáo không thay bằng chứng kiểm thử phần mềm này; stack Bootstrap/backend của báo cáo mẫu không phải kiến trúc dự án.</li><li>DOC-10–11: điều kiện ε-NFA là tập trạng thái giao F khác rỗng. Trang PDF 20 bài giảng dùng biến q như một tập nhưng kết luận “q ∈ F”; tại đây dùng S ∩ F ≠ ∅ đúng kiểu.</li><li>DOC-12: dòng ∅* = ∅ ở trang PDF 34 không đúng với định nghĩa Kleene star. Chính xác ∅* = {ε}, vì lặp không lần cho chuỗi rỗng.</li><li>DOC-13: FA là mô hình nền tảng, không khẳng định mọi compiler hoặc regex engine hiện thực giống nhau. Backreference không thuộc biểu thức chính quy hình thức.</li></ul>
+    </details>
+  </section>
+  <section id="applications" class="content-shell" tabindex="-1" aria-labelledby="applications-heading"><p class="eyebrow">ỨNG DỤNG VÀ GIỚI HẠN</p><h2 id="applications-heading">Ứng dụng thực tiễn</h2><p>Các ví dụ dưới đây là ví dụ học tập tự xây dựng từ ý tưởng trong báo cáo nhóm §4.2. Không mô tả toàn bộ thiết bị hay sản phẩm thương mại; ví dụ TCP dựa vào tiêu chuẩn được dẫn nguồn.</p><div class="reading-grid">
+    <article data-application="lexical"><h3>1. Lexical Analysis</h3><dl><dt>Bài toán</dt><dd>Tách token định danh, từ khóa, số.</dd><dt>States</dt><dd>start, identifier, number, error.</dd><dt>Inputs</dt><dd>Chữ, chữ số, dấu phân cách.</dd><dt>Transitions / ví dụ</dt><dd>start —chữ→ identifier; identifier —chữ/số→ identifier. “sum2” là một ứng viên định danh; sau đó tra bảng từ khóa.</dd><dt>Vai trò FA</dt><dd>Nhận dạng mẫu token chính quy.</dd><dt>Lợi ích</dt><dd>Quy tắc rõ, xử lý ký tự tuần tự.</dd><dt>Giới hạn</dt><dd>Không thay parser cho cấu trúc lồng nhau; longest match và ưu tiên token cần quy tắc riêng.</dd><dt>Nguồn</dt><dd>Báo cáo nhóm §4.2; bài giảng phần biểu thức chính quy.</dd></dl></article>
+    <article data-application="regex"><h3>2. Regular Expressions & Pattern Matching</h3><dl><dt>Bài toán</dt><dd>Tìm chuỗi khớp một mẫu.</dd><dt>States</dt><dd>s, seenA, accepted, error.</dd><dt>Inputs</dt><dd>a, b.</dd><dt>Transitions / ví dụ</dt><dd>s —a→ seenA; seenA —a→ seenA; seenA —b→ accepted. Mẫu aa*b khớp “aaab”. Các cặp chưa nêu đến error; tại error, cả a và b đều self-loop về error.</dd><dt>Vai trò FA</dt><dd>Biểu diễn ngôn ngữ chính quy bằng NFA/DFA.</dd><dt>Lợi ích</dt><dd>Có cơ sở hình thức để kiểm chứng nhận dạng.</dd><dt>Giới hạn</dt><dd>Backreference và các mở rộng của engine không đồng nhất với regex hình thức; không suy mọi engine dùng một thuật toán.</dd><dt>Nguồn</dt><dd>Bài giảng trang PDF 31–34; <a href="https://swtch.com/~rsc/regexp/regexp1.html">Russ Cox, Regular Expression Matching Can Be Simple And Fast (2007)</a>.</dd></dl></article>
+    <article data-application="network"><h3>3. Network Protocols</h3><dl><dt>Bài toán</dt><dd>Theo dõi vòng đời kết nối TCP.</dd><dt>States</dt><dd>Ví dụ LISTEN, SYN-RECEIVED, ESTABLISHED; đây chỉ là một phần sơ đồ.</dd><dt>Inputs</dt><dd>Segment SYN/ACK, lời gọi ứng dụng và timeout.</dd><dt>Transitions / ví dụ</dt><dd>LISTEN nhận SYN → SYN-RECEIVED; ACK hợp lệ → ESTABLISHED trong nhánh mở thụ động thông thường.</dd><dt>Vai trò FA</dt><dd>Mô tả thứ tự sự kiện giao thức.</dd><dt>Lợi ích</dt><dd>Phát hiện sự kiện không phù hợp với trạng thái kết nối.</dd><dt>Giới hạn</dt><dd>TCP còn số thứ tự, buffer, retransmission và congestion control; không chỉ DFA nhỏ này.</dd><dt>Nguồn</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2">RFC 9293 §3.3.2 và §3.5</a>; báo cáo nhóm §4.2.</dd></dl></article>
+    <article data-application="vending"><h3>4. Vending Machine</h3><dl><dt>Bài toán</dt><dd>Mô hình máy bán món giá hai đơn vị.</dd><dt>States</dt><dd>credit0, credit1, ready, dispensing.</dd><dt>Inputs</dt><dd>coin1, choose, done, cancel.</dd><dt>Transitions / ví dụ</dt><dd>credit0 —coin1→ credit1 —coin1→ ready —choose→ dispensing —done→ credit0.</dd><dt>Vai trò FA</dt><dd>Điều phối chế độ nhận tiền và nhả hàng.</dd><dt>Lợi ích</dt><dd>Rõ trường hợp thiếu tiền và hủy.</dd><dt>Giới hạn</dt><dd>Ví dụ giới hạn số tiền; tồn kho, hoàn tiền và lỗi cơ khí cần dữ liệu/logic bổ sung.</dd><dt>Nguồn</dt><dd>Báo cáo nhóm §4.2; ví dụ định lượng tự xây dựng.</dd></dl></article>
+    <article data-application="atm"><h3>5. ATM</h3><dl><dt>Bài toán</dt><dd>Theo dõi phiên giao dịch minh họa.</dd><dt>States</dt><dd>idle, verify, menu, processing, eject.</dd><dt>Inputs</dt><dd>insertCard, authOK, request, done, cancel.</dd><dt>Transitions / ví dụ</dt><dd>idle —insertCard→ verify —authOK→ menu —request→ processing —done→ eject.</dd><dt>Vai trò FA</dt><dd>Kiểm soát thứ tự các bước giao diện.</dd><dt>Lợi ích</dt><dd>Ngăn thao tác không đúng giai đoạn trong mô hình.</dd><dt>Giới hạn</dt><dd>Không mô phỏng xác thực, tài khoản, giao dịch nguyên tử hay an ninh ngân hàng.</dd><dt>Nguồn</dt><dd>Báo cáo nhóm §4.2; phiên mẫu tự xây dựng.</dd></dl></article>
+    <article data-application="elevator"><h3>6. Elevator Controller</h3><dl><dt>Bài toán</dt><dd>Điều phối chuyển động và cửa trong ví dụ hai tầng.</dd><dt>States</dt><dd>idleClosed, moving, opening, open.</dd><dt>Inputs</dt><dd>call, arrived, opened, closeDone.</dd><dt>Transitions / ví dụ</dt><dd>idleClosed —call→ moving —arrived→ opening —opened→ open —closeDone→ idleClosed.</dd><dt>Vai trò FA</dt><dd>Mô tả chế độ điều khiển và thứ tự sự kiện.</dd><dt>Lợi ích</dt><dd>Liệt kê được điều kiện chuyển giữa chế độ.</dd><dt>Giới hạn</dt><dd>Không chứng minh an toàn thang máy; hàng đợi, cảm biến, chặn cửa và cơ chế bảo vệ ngoài ví dụ.</dd><dt>Nguồn</dt><dd>Báo cáo nhóm §4.2; FSM mẫu tự xây dựng.</dd></dl></article>
+    <article data-application="iot"><h3>7. Embedded Systems & IoT</h3><dl><dt>Bài toán</dt><dd>Quản lý chu trình cảm biến dùng pin.</dd><dt>States</dt><dd>sleep, measure, transmit, retry.</dd><dt>Inputs</dt><dd>wake, sampleReady, ack, timeout.</dd><dt>Transitions / ví dụ</dt><dd>sleep —wake→ measure —sampleReady→ transmit; ack về sleep, timeout sang retry.</dd><dt>Vai trò FA</dt><dd>Tách các chế độ và xử lý sự kiện.</dd><dt>Lợi ích</dt><dd>Dễ rà các đường phục hồi.</dd><dt>Giới hạn</dt><dd>Payload, thời gian, năng lượng và mạng không được mô hình hóa chỉ bằng các state này.</dd><dt>Nguồn</dt><dd>Báo cáo nhóm §4.2; <a href="https://www.w3.org/TR/scxml/">W3C SCXML (2015)</a> minh họa khung state machine có dữ liệu và xử lý sự kiện; không phải mọi IoT dùng SCXML.</dd></dl></article>
+    <article data-application="traffic"><h3>8. Traffic Light Control</h3><dl><dt>Bài toán</dt><dd>Mô phỏng pha đèn và chế độ cảnh báo.</dd><dt>States</dt><dd>q0–q3 chu kỳ thường, q4 Night, q5 Emergency.</dd><dt>Inputs</dt><dd>t, n, e, r.</dd><dt>Transitions / ví dụ</dt><dd>q0 —t→ q1 —t→ q2 —t→ q3 —t→ q0; ner dẫn q4→q5→q0.</dd><dt>Vai trò FA</dt><dd>δ xác định trạng thái đích từ trạng thái nguồn và ký hiệu đầu vào; λ ánh xạ trạng thái sang màu đèn.</dd><dt>Lợi ích</dt><dd>Kiểm được đầy đủ 24 chuyển và bất biến màu.</dd><dt>Giới hạn</dt><dd>Chưa có pha all-red chuyển tiếp, cảm biến hay mô hình người đi bộ; không triển khai cho đường phố thật.</dd><dt>Nguồn</dt><dd>Báo cáo nhóm §4.2 và §4.3; model dự án đã nghiệm thu.</dd></dl></article>
+    </div>
+  </section>
+  <section id="testing-dashboard" class="content-shell" tabindex="-1" aria-labelledby="testing-heading"><p class="eyebrow">KIỂM THỬ HỌC TẬP · KẾT QUẢ THỰC</p><h2 id="testing-heading">Kiểm thử hệ thống</h2><p>Chạy bộ kiểm thử lõi DFA và controller với phiên, fake clock riêng, oracle độc lập. Bộ này không thay thế kiểm thử tích hợp hoặc nghiệm thu accessibility. <a href="./tests/">Development Test Runner</a> có toàn bộ suite tích lũy theo phase.</p>
+    <div class="dashboard-actions"><button type="button" class="primary" data-dashboard-run="all">Run All</button><button type="button" data-dashboard-run="transitions">Run Transition Tests</button><button type="button" data-dashboard-run="strings">Run String Tests</button><button type="button" data-dashboard-run="properties">Run Property Tests</button><button type="button" data-dashboard-reset>Reset kết quả</button><button type="button" data-dashboard-export>Xuất JSON</button></div>
+    <p data-dashboard-summary class="dashboard-summary"></p><p data-dashboard-time></p><p data-dashboard-notice role="status"></p>
+    <div class="table-wrap dashboard-table" tabindex="0" role="region" aria-label="Kết quả kiểm thử có thể cuộn"><table><caption>Expected độc lập; Actual từ thực thi. Pass Rate = Passed / (Passed + Failed). JSON chứa đầy đủ chi tiết.</caption><thead><tr><th>Test ID</th><th>Description</th><th>Input</th><th>Expected Result</th><th>Actual Result</th><th>Status</th></tr></thead><tbody data-dashboard-results></tbody></table></div>
+  </section>
+  <section id="about" class="content-shell" tabindex="-1" aria-labelledby="about-heading"><p class="eyebrow">CT121 · TIN HỌC LÝ THUYẾT</p><h2 id="about-heading">Giới thiệu đề tài</h2><div class="reading-grid"><article><h3>Mục tiêu và phạm vi</h3><p>Kết nối lý thuyết ngôn ngữ chính quy với mô hình đèn giao thông. Website phục vụ học tập và bảo vệ báo cáo: nhận dạng chuỗi, quan sát đầu ra, kiểm chứng mô hình bằng các ca có Expected độc lập.</p><p>Công nghệ: HTML5, CSS3, Vanilla JavaScript ES6+, SVG. Chạy tĩnh; không backend, không API key. Chỉ lưu cấu hình và kết quả nhận dạng ngắn trên thiết bị. Không gửi input hoặc log lên mạng.</p></article><article><h3>Kiến trúc và giới hạn</h3><p>automata.js giữ δ và λ; simulator sở hữu phiên live, timer chỉ lập lịch. Validator có phiên riêng; renderer nhận snapshot. Storage không sở hữu state; Testing Dashboard chạy suite độc lập. Không có bảo đảm an toàn giao thông thực tế.</p><p>Speed, CSV, phương tiện chuyển động và thống kê nâng cao chưa được chọn. Các tính năng đó không có nút giả trong giao diện. Phase 7–8 chưa triển khai.</p></article></div>
+    <h3>Bắt đầu trong bốn bước</h3><ol class="help-steps"><li>Đến Mô phỏng: Next phát t; Night phát n; Emergency phát e; Reset phát r. Start/Pause/Resume điều khiển lịch thời gian, không phải ký hiệu DFA.</li><li>Đến Kiểm tra chuỗi: nhập t/n/e/r, để trống cho ε; Validate xem toàn bộ, Step/Auto xem từng bước. Phiên này độc lập live; lịch sử chỉ nạp lại input.</li><li>Chọn node để tra cứu; đổi Complete/Simplified chỉ thay view. Dùng Tab/Shift-Tab, Enter hoặc Space cho các nút và node; focus ô bảng để đọc δ.</li><li>Lọc/copy log, Apply cấu hình, hoặc chạy Kiểm thử hệ thống và xuất JSON. Khi storage/clipboard bị chặn, đọc thông báo và dùng RAM/sao chép thủ công. Tab ẩn sẽ Pause; trở lại không tự chạy tiếp.</li></ol>
+  </section>
+  </div>
+  <script type="module">
+    import { mountDashboard } from './js/main.js';
+    import { createStorage } from './js/storage.js';
+    import { bindPageLifecycle } from './js/page-lifecycle.js';
+    const app = mountDashboard(document.querySelector('#dashboard'), { storage: createStorage() });
+    bindPageLifecycle(app, window);
+  </script>
+</body>
+</html>

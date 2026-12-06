@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 2–7 · Test Runner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/traffic.css">
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b46; background: #f3f6fa; }
+    body { margin: 0; padding: 2rem; }
+    main { max-width: 1440px; margin: auto; }
+    h1 { margin: .3rem 0 1rem; font-size: 1.8rem; }
+    p { line-height: 1.6; }
+    .scope { color: #40546f; }
+    .controls { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
+    button { font: inherit; padding: .7rem 1rem; border: 1px solid #254b7a; border-radius: .4rem; background: #fff; color: #173e70; cursor: pointer; }
+    #run { color: white; background: #173e70; }
+    button:disabled { opacity: .6; cursor: wait; }
+    :focus-visible { outline: 3px solid #b45a00; outline-offset: 3px; }
+    .summary { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; background: white; border: 1px solid #c8d2df; }
+    .summary span { white-space: nowrap; }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid #c8d2df; }
+    table { border-collapse: collapse; width: 100%; min-width: 1000px; table-layout: fixed; }
+    caption { text-align: left; padding: 1rem; font-weight: 600; }
+    th, td { padding: .75rem; border-bottom: 1px solid #dce3ec; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: #e9eff7; }
+    th:first-child { width: 4rem; }
+    th:last-child { width: 5rem; }
+    .pass { color: #166534; font-weight: 700; }
+    .fail { color: #a01818; font-weight: 700; }
+    .not-run { color: #526174; }
+    pre { margin: .4rem 0; font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    summary { cursor: pointer; }
+    #environment { font-size: .85rem; overflow-wrap: anywhere; }
+    @media (max-width: 650px) { body { padding: 1rem; } h1 { font-size: 1.4rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="scope"><a href="../">FA Traffic Simulator</a> · core, timer, simulator & tích hợp</p>
+    <h1>Phase 2–7 — Test Runner</h1>
+    <p>Phase 2: 64 ca chính thức + 9 bổ sung (X). Phase 3: 17 ca chính thức + 10 bổ sung (Z).
+      Phase 4: 13 ca chính thức + 11 bổ sung (Y). Phase 5: 7 chính thức + 12 bổ sung (V). Phase 6: 12 chính thức + 6 bổ sung (H). Phase 7: 6 ID chính thức. Tổng 167 ID; bảo toàn 161 ID/Input/Expected Phase 6 và bảo toàn 143 ID/Input/Expected của baseline Phase 5. F02 hiện đã Pass sau khi kiểm đủ bảy mục điều hướng; các marker thủ công vẫn giữ Not Run.
+      Mỗi ca chỉ Pass khi mọi assertion bắt buộc đạt. Các yêu cầu quan sát browser còn thiếu giữ Not Run.
+      Test DOM dùng index.html và ba stylesheet thật trong document riêng, cùng renderer và fake clock.
+      Y07–Y09 kiểm computed styles, Active/Selected, CSS lỗi và các thao tác đồng bộ; không thay thế nghiệm thu UX thủ công.
+      UX01–UX05 có bộ kiểm Chrome CDP riêng: tests/ux_check.py (TEST_REPORT §17).
+      Runner này giữ marker Not Run, không nhập kết quả CLI; screen reader thật vẫn cần xác nhận riêng.
+      Y10–Y11 kiểm lifecycle adapter; điều hướng Chrome thật được kiểm riêng bằng tests/navigation_check.py.
+      Đây là Development Test Runner tích lũy Phase 2–7, khác Testing Dashboard học tập 78 ca trên website.</p>
+    <p class="scope">Accepted kiểm tra tập F; Safety chỉ kiểm tra bất biến màu đèn trong mô hình.
+      Vàng nhấp nháy là cảnh báo vàng. Kết quả không chứng nhận an toàn giao thông thực tế.</p>
+    <div class="controls">
+      <button id="run" type="button" disabled>Chạy toàn bộ / Run All</button>
+      <button id="run-phase2" type="button" disabled>Regression Phase 2</button>
+      <button id="run-phase3" type="button" disabled>Chạy Phase 3</button>
+      <button id="run-phase4" type="button" disabled>Chạy Phase 4</button>
+      <button id="run-phase5" type="button" disabled>Chạy Phase5</button><button type="button" id="run-phase6" disabled>Run Phase 6</button>
+      <button id="clear" type="button" disabled>Đặt lại kết quả / Not Run</button>
+    </div>
+    <p id="message" role="status">Đang nạp ES modules. Cần mở trang qua HTTP cục bộ.</p>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <p id="groups"></p>
+    <p id="environment"></p>
+    <div class="table-wrap" role="region" aria-label="Kết quả kiểm thử" tabindex="0">
+      <table>
+        <caption>Expected độc lập từ PLAN.md · mở chi tiết để xem từng assertion</caption>
+        <thead><tr><th scope="col">Test ID</th><th scope="col">Description</th><th scope="col">Input</th><th scope="col">Expected Result</th><th scope="col">Actual Result</th><th scope="col">Status</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <noscript>Cần bật JavaScript để chạy kiểm thử; chưa có ca nào được chạy.</noscript>
+  </main>
+  <script type="module" src="./runner.js"></script>
+  <script type="application/json" data-test-results></script>
+</body>
+</html>
